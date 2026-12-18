@@ -67,10 +67,10 @@ function makePassphrase() {
 const generate = () => (mode === "password" ? makePassword() : makePassphrase());
 
 function strengthInfo(bits) {
-  if (bits < 40) return ["Kamzor 😬", "var(--bad)", 22];
-  if (bits < 60) return ["Theek-thaak", "var(--bad)", 42];
-  if (bits < 80) return ["Achha 👍", "var(--ok)", 62];
-  if (bits < 110) return ["Mazboot 💪", "var(--good)", 82];
+  if (bits < 35) return ["Kamzor 😬", "var(--bad)", 22];
+  if (bits < 55) return ["Theek-thaak 🙂", "var(--ok)", 45];
+  if (bits < 80) return ["Achha 👍", "var(--ok)", 65];
+  if (bits < 110) return ["Mazboot 💪", "var(--good)", 85];
   return ["Vault-level 🔐", "var(--good)", 100];
 }
 function crackTime(bits) {
