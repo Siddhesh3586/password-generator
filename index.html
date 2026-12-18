@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaalaDost — Password Generator | Mazboot taala, ek click</title>
+<meta name="description" content="TaalaDost generates strong passwords and passphrases right in your browser using secure randomness. Nothing is sent anywhere.">
+<meta property="og:title" content="TaalaDost — Password Generator">
+<meta property="og:description" content="Mazboot taala, ek click. Strong passwords generated locally in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='28' width='44' height='30' rx='7' fill='%23c9973f'/%3E%3Cpath d='M20 28v-6a12 12 0 0 1 24 0v6' fill='none' stroke='%23f2e7d3' stroke-width='6'/%3E%3Ccircle cx='32' cy='41' r='5' fill='%23171310'/%3E%3Crect x='30' y='41' width='4' height='9' rx='2' fill='%23171310'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="top reveal">
+  <a class="brand" href="#" aria-label="TaalaDost home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><rect x="10" y="28" width="44" height="30" rx="7" fill="currentColor"/><path d="M20 28v-6a12 12 0 0 1 24 0v6" fill="none" stroke="#f2e7d3" stroke-width="6"/><circle cx="32" cy="41" r="5" fill="#171310"/><rect x="30" y="41" width="4" height="9" rx="2" fill="#171310"/></svg>
+    </span>
+    <span>Taala<em>Dost</em></span>
+  </a>
+  <span class="pill"><span class="dot"></span> 100% browser mein · kuch upload nahi</span>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <p class="eyebrow">Password Generator</p>
+    <h1>Mazboot taala,<br><span>ek click.</span></h1>
+    <p class="sub">Secure randomness (<code>crypto.getRandomValues</code>) se password banta hai — tumhare phone se bahar kuch nahi jaata.</p>
+  </section>
+
+  <section class="vault reveal" aria-label="Password generator">
+    <div class="mode-tabs" role="tablist" aria-label="Mode">
+      <button class="mode active" id="tab-password" role="tab" aria-selected="true">Password</button>
+      <button class="mode" id="tab-passphrase" role="tab" aria-selected="false">Passphrase</button>
+    </div>
+
+    <div class="output-wrap">
+      <output id="output" class="output" aria-live="polite" aria-label="Generated password"></output>
+      <div class="output-actions">
+        <button id="copyBtn" class="btn btn-brass">Copy karo</button>
+        <button id="regenBtn" class="btn btn-ghost" aria-label="Generate a new password">↻ Naya banao</button>
+      </div>
+    </div>
+
+    <div class="strength">
+      <div class="strength-head">
+        <span id="strengthLabel">—</span>
+        <span id="entropyLabel" class="muted"></span>
+      </div>
+      <div class="meter" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+        <div id="meterFill"></div>
+      </div>
+      <p id="crackLabel" class="muted small"></p>
+    </div>
+
+    <div id="passwordControls">
+      <div class="row slider-row">
+        <label for="length">Length <strong id="lengthVal">16</strong></label>
+        <input type="range" id="length" min="8" max="64" value="16" step="1">
+      </div>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="optUpper" checked><span></span>ABC <small>Uppercase</small></label>
+        <label class="toggle"><input type="checkbox" id="optLower" checked><span></span>abc <small>Lowercase</small></label>
+        <label class="toggle"><input type="checkbox" id="optNumbers" checked><span></span>123 <small>Numbers</small></label>
+        <label class="toggle"><input type="checkbox" id="optSymbols" checked><span></span>#$&amp; <small>Symbols</small></label>
+        <label class="toggle"><input type="checkbox" id="optAmbiguous"><span></span>0O1l <small>Confusing hatao</small></label>
+      </div>
+    </div>
+
+    <div id="passphraseControls" hidden>
+      <div class="row slider-row">
+        <label for="wordCount">Words <strong id="wordCountVal">4</strong></label>
+        <input type="range" id="wordCount" min="3" max="8" value="4" step="1">
+      </div>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="optCap" checked><span></span>Aa <small>Capitalize</small></label>
+        <label class="toggle"><input type="checkbox" id="optNum" checked><span></span>7 <small>Number jodo</small></label>
+        <label class="toggle"><input type="checkbox" id="optSym"><span></span>! <small>Symbol jodo</small></label>
+      </div>
+      <div class="row sep-row">
+        <span class="muted">Separator</span>
+        <div class="sep-group" id="sepGroup">
+          <button class="chip active" data-sep="-">- dash</button>
+          <button class="chip" data-sep=".">. dot</button>
+          <button class="chip" data-sep="_">_ under</button>
+          <button class="chip" data-sep=" ">space</button>
+        </div>
+      </div>
+    </div>
+
+    <p id="warn" class="warn" hidden></p>
+  </section>
+
+  <section class="card reveal" aria-label="More options">
+    <div class="card-head">
+      <h2>Ek saath 5 options</h2>
+      <button id="batchBtn" class="btn btn-ghost small-btn">↻ Refresh</button>
+    </div>
+    <ul id="batchList" class="batch"></ul>
+  </section>
+
+  <section class="card reveal" aria-label="History">
+    <div class="card-head">
+      <h2>Recent <span class="muted small">(sirf is browser mein)</span></h2>
+      <div class="head-actions">
+        <button id="maskBtn" class="btn btn-ghost small-btn">👁 Dikhao</button>
+        <button id="clearBtn" class="btn btn-ghost small-btn danger">Saaf karo</button>
+      </div>
+    </div>
+    <ul id="historyList" class="history"></ul>
+    <p id="historyEmpty" class="empty">Abhi kuch nahi hai. Upar se pehla password banao — yahan dikhega.</p>
+    <p class="muted small">⚠️ History localStorage mein rehti hai. Shared device hai toh use ke baad “Saaf karo” daba dena.</p>
+  </section>
+
+  <section class="tips reveal" aria-label="Tips">
+    <article><strong>Har account, alag taala</strong><p>Ek password leak hua toh baaki accounts safe rehte hain.</p></article>
+    <article><strong>Lamba = mazboot</strong><p>12+ characters ya 4-word passphrase, dono solid hain.</p></article>
+    <article><strong>2FA on karo</strong><p>Password ke upar ek aur taala — OTP ya authenticator app.</p></article>
+  </section>
+</main>
+
+<footer class="reveal">
+  <p>TaalaDost · Password tumhare browser mein banta hai, server pe kuch nahi jaata.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
