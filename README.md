@@ -1,4 +1,4 @@
-# TaalaDost — Password Generator
+# VaultKey — Password Generator
 
 Mazboot taala, ek click. A premium, mobile-first password & passphrase generator that runs entirely in the browser.
 
